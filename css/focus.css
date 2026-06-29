@@ -1,0 +1,31 @@
+/* ── focus.css ── */
+
+.focus-card {
+  background: #fff;
+  border-radius: 1rem;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: transform 0.28s, box-shadow 0.28s;
+}
+.dark .focus-card { background: var(--dark); }
+.focus-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 40px rgba(0,0,0,0.1);
+}
+.dark .focus-card:hover { box-shadow: 0 14px 40px rgba(0,0,0,0.34); }
+
+.focus-card-accent {
+  background: var(--accent);
+}
+
+@media (max-width: 639px) {
+  /* sm 미만: 1열 */
+  .focus-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .focus-card {
+    padding: 1rem 1.25rem;
+  }
+}

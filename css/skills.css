@@ -1,0 +1,53 @@
+/* ── skills.css ── */
+
+/* 스킬 바 트랙 */
+.skill-bar {
+  height: 5px;
+  background: #e5e7eb;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+.dark .skill-bar { background: #374151; }
+
+/* 스킬 바 채움 — JS에서 width 설정 */
+.skill-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+  border-radius: 9999px;
+  width: 0;
+  transition: width 1.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 태그 필 */
+.tag-pill {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  border: 1.5px solid #e5e7eb;
+  transition: border-color 0.2s, color 0.2s, transform 0.15s;
+  cursor: default;
+  user-select: none;
+}
+.tag-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: scale(1.04);
+}
+.dark .tag-pill {
+  border-color: #374151;
+  color: #d1d5db;
+}
+.dark .tag-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* 모바일: 스킬 그리드 1열 */
+@media (max-width: 767px) {
+  .skills-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2.5rem !important;
+  }
+}

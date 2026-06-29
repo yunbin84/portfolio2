@@ -1,0 +1,47 @@
+/* ── footer.css ── */
+
+footer {
+  border-top: 1px solid #f3f4f6;
+}
+.dark footer { border-top-color: #1f2937; }
+
+.footer-inner {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.footer-back-top {
+  width: 36px;
+  height: 36px;
+  background: rgba(232,160,32,0.1);
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-size: 1rem;
+  transition: background 0.2s, color 0.2s;
+  flex-shrink: 0;
+}
+.footer-back-top:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+@media (max-width: 767px) {
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.75rem;
+    padding: 1.5rem 1.25rem;
+  }
+  .footer-inner p {
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+}

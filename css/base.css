@@ -1,0 +1,88 @@
+/* ── base.css: CSS 변수 · 전역 리셋 · 공통 유틸 ── */
+
+:root {
+  --accent:  #E8A020;
+  --accent-dark: #d4860a;
+  --dark:    #1A1A1A;
+  --surface: #F7F7F5;
+  --about-bg: #1C3023;
+  --about-bg-dark: #0f1f15;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* 스크롤바 */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+/* 텍스트 그라데이션 */
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 섹션 레이블 */
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.section-label::before {
+  content: '';
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* 스크롤 진입 애니메이션 초기 상태 */
+.opacity-0-init {
+  opacity: 0;
+  transform: translateY(28px);
+}
+.animate-in {
+  animation: fadeUp 0.65s ease forwards;
+}
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 카드 호버 */
+.card-hover {
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+.card-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 56px rgba(0, 0, 0, 0.11);
+}
+.dark .card-hover:hover {
+  box-shadow: 0 18px 56px rgba(0, 0, 0, 0.38);
+}
+
+/* 마키 애니메이션 */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+/* 모바일 탭 영역 최소 크기 보장 */
+@media (max-width: 767px) {
+  button, a[href], [role="button"] {
+    min-height: 44px;
+  }
+}

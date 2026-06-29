@@ -1,0 +1,88 @@
+/* ── hero.css ── */
+
+/* 히어로 그래픽 원 */
+.hero-circle-outer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(232,160,32,0.18);
+}
+.hero-circle-inner {
+  position: absolute;
+  inset: 20px;
+  border-radius: 50%;
+  background: rgba(232,160,32,0.28);
+}
+
+/* 회전 뱃지 */
+.spin-badge {
+  animation: rotateSvg 9s linear infinite;
+}
+@keyframes rotateSvg {
+  to { transform: rotate(360deg); }
+}
+
+/* 플로팅 뱃지 */
+.badge-float {
+  animation: floatY 3.5s ease-in-out infinite;
+}
+.badge-float-alt {
+  animation: floatY 4s ease-in-out infinite reverse;
+}
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-7px); }
+}
+
+/* 모바일: 히어로 섹션 세로 스택 */
+@media (max-width: 767px) {
+  #home .hero-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  /* 그래픽을 텍스트 아래로 */
+  #home .hero-graphic {
+    order: 2;
+  }
+  #home .hero-text {
+    order: 1;
+  }
+
+  /* 타이포 모바일 크기 */
+  #home h1 {
+    font-size: 2.4rem;
+    line-height: 1.15;
+  }
+  #home h2 {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+
+  /* 그래픽 원 모바일 크기 */
+  .hero-graphic-wrap {
+    width: 220px !important;
+    height: 220px !important;
+    margin: 0 auto;
+  }
+
+  /* 통계 3열 → 모바일도 3열 유지하되 폰트 조정 */
+  #home .stats-grid .stat-number {
+    font-size: 1.6rem;
+  }
+  #home .stats-grid .stat-label {
+    font-size: 0.7rem;
+  }
+
+  /* CTA 버튼 full-width on mobile */
+  #home .cta-group {
+    flex-direction: column;
+  }
+  #home .cta-group a {
+    width: 100%;
+    justify-content: center;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+}

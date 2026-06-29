@@ -1,0 +1,45 @@
+/* ── experience.css ── */
+
+.exp-card {
+  border: 1px solid #f3f4f6;
+  border-radius: 1.5rem;
+  padding: 2rem;
+  transition: transform 0.28s, box-shadow 0.28s;
+}
+.dark .exp-card { border-color: #1f2937; }
+.exp-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 56px rgba(0,0,0,0.1);
+}
+.dark .exp-card:hover { box-shadow: 0 18px 56px rgba(0,0,0,0.36); }
+
+.exp-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  background: rgba(232,160,32,0.1);
+  color: var(--accent);
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+/* 철학 블록 */
+.philosophy-block {
+  background: var(--dark);
+  border-radius: 1.5rem;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+.dark .philosophy-block { background: #111827; }
+
+@media (max-width: 767px) {
+  .exp-card { padding: 1.5rem; }
+  .philosophy-block { padding: 2rem 1.25rem; }
+  .philosophy-block blockquote {
+    font-size: 1.25rem !important;
+  }
+  .philosophy-block p {
+    font-size: 0.95rem !important;
+  }
+}

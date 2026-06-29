@@ -1,0 +1,73 @@
+/* ── about.css ── */
+
+.about-section {
+  background: var(--about-bg);
+}
+.dark .about-section {
+  background: var(--about-bg-dark);
+}
+
+/* 스킬 태그 (플로팅) */
+.skill-tag {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.skill-tag-accent {
+  background: var(--accent);
+  color: #fff;
+}
+.skill-tag-dark {
+  background: var(--about-bg);
+  border: 1px solid rgba(255,255,255,0.18);
+  color: #fff;
+}
+.dark .skill-tag-dark {
+  background: var(--about-bg-dark);
+}
+
+/* 모바일: About 세로 스택 */
+@media (max-width: 767px) {
+  .about-grid {
+    display: flex !important;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  /* 이미지 영역 작게 */
+  .about-photo-wrap {
+    max-width: 240px !important;
+  }
+
+  /* 플로팅 태그 → 가로 스크롤 태그 클라우드로 교체 */
+  .about-floating-tags {
+    display: none;
+  }
+  .about-mobile-tags {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 1rem;
+    justify-content: center;
+  }
+
+  /* 통계 3열 유지, 폰트 축소 */
+  .about-stats .stat-num {
+    font-size: 1.5rem;
+  }
+
+  /* 버튼 + 서명 모바일 */
+  .about-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .about-cta a {
+    width: 100%;
+    justify-content: center;
+  }
+}

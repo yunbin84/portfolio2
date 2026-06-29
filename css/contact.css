@@ -1,0 +1,93 @@
+/* ── contact.css ── */
+
+.contact-form-wrap {
+  background: var(--surface);
+  border-radius: 1.5rem;
+  padding: 2.5rem;
+}
+.dark .contact-form-wrap { background: #111827; }
+
+.form-input {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  background: #fff;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 0.875rem;
+  font-size: 0.9rem;
+  color: #111;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+  -webkit-appearance: none;
+}
+.dark .form-input {
+  background: var(--dark);
+  border-color: #374151;
+  color: #f3f4f6;
+}
+.form-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(232,160,32,0.15);
+}
+.form-input::placeholder { color: #9ca3af; }
+
+.form-submit {
+  width: 100%;
+  padding: 1rem;
+  background: var(--dark);
+  color: #fff;
+  border: none;
+  border-radius: 0.875rem;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+}
+.dark .form-submit {
+  background: #fff;
+  color: var(--dark);
+}
+.form-submit:hover   { opacity: 0.82; }
+.form-submit:active  { transform: scale(0.98); }
+
+/* 연락처 아이콘 카드 */
+.contact-link-card {
+  background: var(--surface);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+  transition: transform 0.25s, box-shadow 0.25s;
+  display: block;
+}
+.dark .contact-link-card { background: #111827; }
+.contact-link-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.1);
+}
+.dark .contact-link-card:hover { box-shadow: 0 12px 36px rgba(0,0,0,0.32); }
+
+/* 모바일 */
+@media (max-width: 767px) {
+  .contact-form-wrap { padding: 1.5rem; }
+
+  /* 이름/이메일 한 줄씩 */
+  .contact-name-email-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* 연락처 카드 1열 */
+  .contact-links-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .contact-link-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-align: left;
+    padding: 1rem 1.25rem;
+  }
+  .contact-link-card .contact-icon {
+    font-size: 1.8rem;
+    flex-shrink: 0;
+    margin-bottom: 0 !important;
+  }
+}

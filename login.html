@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Risha Lee</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans KR', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            accent: '#E8A020',
+            dark: '#1A1A1A',
+          },
+          keyframes: {
+            fadeUp: {
+              '0%':   { opacity: '0', transform: 'translateY(24px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            shimmer: {
+              '0%':   { backgroundPosition: '-400px 0' },
+              '100%': { backgroundPosition: '400px 0' },
+            },
+          },
+          animation: {
+            'fade-up': 'fadeUp 0.6s ease forwards',
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    /* subtle animated gradient background */
+    .bg-gradient-animated {
+      background: linear-gradient(135deg, #fff9ee 0%, #fff 40%, #f0faf3 100%);
+      background-size: 200% 200%;
+      animation: gradientShift 8s ease infinite;
+    }
+    .dark .bg-gradient-animated {
+      background: linear-gradient(135deg, #1a1a1a 0%, #111 50%, #0f1f15 100%);
+    }
+    @keyframes gradientShift {
+      0%,100% { background-position: 0% 50%; }
+      50%      { background-position: 100% 50%; }
+    }
+
+    /* card glass */
+    .glass-card {
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .dark .glass-card {
+      background: rgba(30,30,30,0.85);
+    }
+
+    /* input focus ring */
+    .input-field {
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .input-field:focus {
+      outline: none;
+      border-color: #E8A020;
+      box-shadow: 0 0 0 3px rgba(232,160,32,0.15);
+    }
+
+    /* password toggle */
+    .eye-btn { cursor: pointer; user-select: none; }
+
+    /* social button hover */
+    .social-btn {
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .social-btn:active { transform: scale(0.97); }
+
+    /* submit button press */
+    .submit-btn {
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .submit-btn:active { transform: scale(0.98); }
+
+    /* fade-up init */
+    .anim { opacity: 0; transform: translateY(24px); }
+    .anim.show { animation: fadeUp 0.6s ease forwards; }
+
+    /* gradient text */
+    .gradient-text {
+      background: linear-gradient(135deg,#E8A020,#c97d0a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* checkbox custom */
+    input[type="checkbox"] {
+      accent-color: #E8A020;
+      width: 18px; height: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* divider text */
+    .divider {
+      display: flex; align-items: center; gap: 12px;
+      color: #9ca3af; font-size: 0.8rem;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #e5e7eb;
+    }
+    .dark .divider::before, .dark .divider::after {
+      background: #374151;
+    }
+
+    /* mobile safe area padding */
+    @supports (padding-bottom: env(safe-area-inset-bottom)) {
+      .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+    }
+  </style>
+</head>
+<body class="bg-gradient-animated dark:bg-dark font-sans min-h-screen transition-colors duration-300">
+
+  <!-- TOP BAR -->
+  <header class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-5 py-4 safe-bottom">
+    <a href="index.html" class="flex items-center gap-2 group">
+      <div class="w-8 h-8 rounded-xl bg-accent flex items-center justify-center text-white font-bold text-xs shadow">R</div>
+      <span class="font-bold text-base tracking-tight text-gray-900 dark:text-white">Risha<span class="text-accent">.</span></span>
+    </a>
+    <button id="darkToggle"
+      class="w-9 h-9 rounded-xl border border-gray-200 dark:border-gray-700 bg-white/60 dark:bg-gray-800/60 backdrop-blur flex items-center justify-center shadow-sm"
+      aria-label="다크모드 전환">
+      <span id="darkIcon" class="text-base leading-none">🌙</span>
+    </button>
+  </header>
+
+  <!-- MAIN LAYOUT: side-by-side on desktop, stacked on mobile -->
+  <main class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- LEFT PANEL — branding (hidden on small, shown on lg+) -->
+    <aside class="hidden lg:flex lg:w-1/2 bg-[#1C3023] dark:bg-[#0f1f15] flex-col items-center justify-center p-16 relative overflow-hidden">
+      <!-- Decorative circles -->
+      <div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-accent/10"></div>
+      <div class="absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-accent/10"></div>
+
+      <div class="relative z-10 text-center max-w-sm">
+        <div class="w-20 h-20 rounded-3xl bg-accent mx-auto mb-8 flex items-center justify-center text-white font-black text-3xl shadow-2xl">R</div>
+        <h1 class="text-5xl font-black text-white mb-4 leading-tight">
+          Welcome<br />
+          <span class="font-serif italic text-accent">Back.</span>
+        </h1>
+        <p class="text-gray-300 text-lg leading-relaxed mb-10">
+          브랜드를 만들고,<br />아이디어를 현실로 바꾸는 공간으로<br />돌아오신 것을 환영합니다.
+        </p>
+
+        <!-- Floating skill tags -->
+        <div class="flex flex-wrap justify-center gap-2 mb-10">
+          <span class="px-3 py-1.5 bg-white/10 text-white rounded-full text-xs font-medium border border-white/20">Brand Builder</span>
+          <span class="px-3 py-1.5 bg-accent/80 text-white rounded-full text-xs font-medium">E-commerce</span>
+          <span class="px-3 py-1.5 bg-white/10 text-white rounded-full text-xs font-medium border border-white/20">Product Strategist</span>
+        </div>
+
+        <!-- Testimonial / quote -->
+        <blockquote class="text-gray-400 text-sm italic leading-relaxed border-l-2 border-accent pl-4 text-left">
+          "좋은 브랜드는 예쁜 디자인만으로<br />만들어지지 않습니다."
+          <footer class="mt-2 text-accent not-italic font-semibold text-xs">— Risha Lee</footer>
+        </blockquote>
+      </div>
+    </aside>
+
+    <!-- RIGHT PANEL — login form -->
+    <section class="flex-1 flex flex-col items-center justify-center px-5 pt-24 pb-10 lg:pt-10 lg:px-16 xl:px-24">
+
+      <!-- Mobile logo (only visible < lg) -->
+      <div class="anim lg:hidden text-center mb-8">
+        <div class="w-16 h-16 rounded-2xl bg-[#1C3023] mx-auto mb-4 flex items-center justify-center text-white font-black text-2xl shadow-lg">R</div>
+        <h2 class="text-2xl font-black text-gray-900 dark:text-white">다시 오신 것을<br /><span class="gradient-text">환영합니다!</span></h2>
+      </div>
+
+      <!-- CARD -->
+      <div class="anim w-full max-w-md">
+        <div class="glass-card rounded-3xl shadow-2xl border border-gray-100 dark:border-gray-800 p-8 md:p-10">
+
+          <!-- Heading -->
+          <div class="mb-8">
+            <p class="text-xs font-semibold uppercase tracking-widest text-accent mb-1">로그인</p>
+            <h2 class="hidden lg:block text-3xl font-black text-gray-900 dark:text-white">Sign In</h2>
+            <p class="text-gray-400 text-sm mt-1">계정이 없으신가요? <a href="#" class="text-accent font-semibold hover:underline">회원가입</a></p>
+          </div>
+
+          <!-- Social logins -->
+          <div class="grid grid-cols-2 gap-3 mb-6">
+            <button class="social-btn flex items-center justify-center gap-2.5 py-3.5 md:py-3 rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-sm font-semibold text-gray-700 dark:text-gray-200 shadow-sm hover:shadow-md active:scale-95 transition-all">
+              <!-- Google SVG -->
+              <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 48 48">
+                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+              </svg>
+              Google
+            </button>
+            <button class="social-btn flex items-center justify-center gap-2.5 py-3.5 md:py-3 rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-sm font-semibold text-gray-700 dark:text-gray-200 shadow-sm hover:shadow-md active:scale-95 transition-all">
+              <!-- GitHub SVG -->
+              <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+              GitHub
+            </button>
+          </div>
+
+          <div class="divider mb-6">또는 이메일로 계속</div>
+
+          <!-- Form -->
+          <form id="loginForm" novalidate class="space-y-4">
+
+            <!-- Email -->
+            <div>
+              <label for="email" class="block text-sm font-semibold text-gray-700 dark:text-gray-200 mb-1.5">이메일</label>
+              <div class="relative">
+                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none select-none">
+                  <svg class="w-4.5 h-4.5 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </span>
+                <input
+                  id="email" name="email" type="email"
+                  autocomplete="email"
+                  placeholder="your@email.com"
+                  class="input-field w-full pl-11 pr-4 py-3.5 md:py-3 text-sm bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-2xl text-gray-900 dark:text-white placeholder-gray-400"
+                />
+              </div>
+              <p class="text-red-500 text-xs mt-1 hidden" id="emailError">올바른 이메일을 입력해주세요.</p>
+            </div>
+
+            <!-- Password -->
+            <div>
+              <div class="flex justify-between items-center mb-1.5">
+                <label for="password" class="block text-sm font-semibold text-gray-700 dark:text-gray-200">비밀번호</label>
+                <a href="#" class="text-xs text-accent hover:underline font-medium">비밀번호 찾기</a>
+              </div>
+              <div class="relative">
+                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none select-none">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                </span>
+                <input
+                  id="password" name="password" type="password"
+                  autocomplete="current-password"
+                  placeholder="비밀번호를 입력하세요"
+                  class="input-field w-full pl-11 pr-12 py-3.5 md:py-3 text-sm bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-2xl text-gray-900 dark:text-white placeholder-gray-400"
+                />
+                <button type="button" id="togglePw" class="eye-btn absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-accent transition-colors p-1 -m-1" aria-label="비밀번호 표시/숨기기">
+                  <svg id="eyeOpen" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                  <svg id="eyeClosed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/></svg>
+                </button>
+              </div>
+              <p class="text-red-500 text-xs mt-1 hidden" id="pwError">비밀번호를 입력해주세요.</p>
+            </div>
+
+            <!-- Remember me -->
+            <div class="flex items-center gap-3 py-1">
+              <input type="checkbox" id="remember" name="remember" class="rounded" />
+              <label for="remember" class="text-sm text-gray-600 dark:text-gray-300 cursor-pointer select-none">로그인 상태 유지</label>
+            </div>
+
+            <!-- Submit -->
+            <button
+              type="submit"
+              id="submitBtn"
+              class="submit-btn w-full py-4 md:py-3.5 bg-dark dark:bg-white text-white dark:text-dark rounded-2xl font-bold text-base shadow-lg hover:opacity-85 active:scale-98 transition-all mt-2 flex items-center justify-center gap-2">
+              <span id="btnText">로그인</span>
+              <svg id="btnArrow" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+              <!-- Spinner (hidden by default) -->
+              <svg id="btnSpinner" class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/>
+              </svg>
+            </button>
+          </form>
+
+          <!-- Divider + sign-up -->
+          <p class="text-center text-sm text-gray-400 mt-6">
+            계정이 없으신가요?
+            <a href="#" class="text-accent font-semibold hover:underline ml-1">회원가입 →</a>
+          </p>
+        </div>
+
+        <!-- Terms note -->
+        <p class="text-center text-xs text-gray-400 dark:text-gray-500 mt-5 px-2 leading-relaxed">
+          로그인하면 <a href="#" class="underline hover:text-accent">이용약관</a> 및
+          <a href="#" class="underline hover:text-accent">개인정보처리방침</a>에 동의하는 것으로 간주됩니다.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- SUCCESS TOAST -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-6 py-3.5 bg-[#1C3023] text-white rounded-2xl shadow-2xl text-sm font-semibold flex items-center gap-3 translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <span class="text-accent text-lg">✓</span> 로그인 성공! 환영합니다 🎉
+  </div>
+
+  <script>
+    /* ── Dark mode ── */
+    const html = document.documentElement;
+    const darkToggle = document.getElementById('darkToggle');
+    const darkIcon   = document.getElementById('darkIcon');
+    function setDark(on) {
+      html.classList.toggle('dark', on);
+      darkIcon.textContent = on ? '☀️' : '🌙';
+      localStorage.setItem('theme', on ? 'dark' : 'light');
+    }
+    const saved = localStorage.getItem('theme');
+    setDark(saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches);
+    darkToggle.addEventListener('click', () => setDark(!html.classList.contains('dark')));
+
+    /* ── Entrance animations ── */
+    const animEls = document.querySelectorAll('.anim');
+    animEls.forEach((el, i) => {
+      setTimeout(() => el.classList.add('show'), 100 + i * 120);
+    });
+
+    /* ── Password toggle ── */
+    const pwInput   = document.getElementById('password');
+    const eyeOpen   = document.getElementById('eyeOpen');
+    const eyeClosed = document.getElementById('eyeClosed');
+    document.getElementById('togglePw').addEventListener('click', () => {
+      const isHidden = pwInput.type === 'password';
+      pwInput.type = isHidden ? 'text' : 'password';
+      eyeOpen.classList.toggle('hidden', isHidden);
+      eyeClosed.classList.toggle('hidden', !isHidden);
+    });
+
+    /* ── Form validation & submit ── */
+    const form      = document.getElementById('loginForm');
+    const emailEl   = document.getElementById('email');
+    const emailErr  = document.getElementById('emailError');
+    const pwErr     = document.getElementById('pwError');
+    const btnText   = document.getElementById('btnText');
+    const btnArrow  = document.getElementById('btnArrow');
+    const btnSpinner= document.getElementById('btnSpinner');
+    const toast     = document.getElementById('toast');
+
+    function showError(el, show) {
+      el.classList.toggle('hidden', !show);
+    }
+
+    function validateEmail(v) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    }
+
+    // Real-time validation on blur
+    emailEl.addEventListener('blur', () => {
+      showError(emailErr, emailEl.value && !validateEmail(emailEl.value));
+    });
+    emailEl.addEventListener('input', () => {
+      if (!emailErr.classList.contains('hidden') && validateEmail(emailEl.value)) {
+        showError(emailErr, false);
+      }
+    });
+    pwInput.addEventListener('input', () => {
+      if (!pwErr.classList.contains('hidden') && pwInput.value) {
+        showError(pwErr, false);
+      }
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      let valid = true;
+
+      if (!validateEmail(emailEl.value)) {
+        showError(emailErr, true);
+        emailEl.focus();
+        valid = false;
+      }
+      if (!pwInput.value) {
+        showError(pwErr, true);
+        if (valid) pwInput.focus();
+        valid = false;
+      }
+      if (!valid) return;
+
+      // Loading state
+      btnText.textContent = '로그인 중...';
+      btnArrow.classList.add('hidden');
+      btnSpinner.classList.remove('hidden');
+      form.querySelector('button[type=submit]').disabled = true;
+
+      // Simulate async login
+      await new Promise(r => setTimeout(r, 1400));
+
+      // Reset button
+      btnText.textContent = '로그인';
+      btnArrow.classList.remove('hidden');
+      btnSpinner.classList.add('hidden');
+      form.querySelector('button[type=submit]').disabled = false;
+
+      // Show toast
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 3000);
+    });
+
+    /* ── Social button feedback ── */
+    document.querySelectorAll('.social-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.textContent = '준비 중...';
+        setTimeout(() => {
+          btn.innerHTML = btn.dataset.original || btn.innerHTML;
+        }, 1200);
+      });
+    });
+  </script>
+</body>
+</html>
